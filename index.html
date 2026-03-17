@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Madrid | Global Transfer Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Montserrat:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- GLOBO GIGANTE REALISTA COM CONTINENTES -->
+    <div class="massive-globe"></div>
+
+    <!-- SISTEMA DE BOLA E TRAJETÓRIA (FÍSICA DE CHUTE) -->
+    <div class="stadium-airspace">
+        <div class="ball-sys" style="animation-delay: -0.4s"><div class="ball-y tail" style="animation-delay: -0.4s; width: 10px; height: 10px; opacity: 0.2;"></div></div>
+        <div class="ball-sys" style="animation-delay: -0.3s"><div class="ball-y tail" style="animation-delay: -0.3s; width: 15px; height: 15px; opacity: 0.4;"></div></div>
+        <div class="ball-sys" style="animation-delay: -0.2s"><div class="ball-y tail" style="animation-delay: -0.2s; width: 20px; height: 20px; opacity: 0.6;"></div></div>
+        <div class="ball-sys" style="animation-delay: -0.1s"><div class="ball-y tail" style="animation-delay: -0.1s; width: 30px; height: 30px; opacity: 0.8;"></div></div>
+        
+        <div class="ball-sys" style="animation-delay: 0s">
+            <div class="ball-y">
+                <svg viewBox="0 0 100 100" class="soccer-ball">
+                    <circle cx="50" cy="50" r="48" fill="rgba(255,255,255,0.9)" stroke="rgba(207, 181, 59, 0.8)" stroke-width="2"/>
+                    <polygon points="50,25 65,38 59,58 41,58 35,38" fill="rgba(10, 17, 40, 0.8)" />
+                    <line x1="50" y1="25" x2="50" y2="2" stroke="rgba(10, 17, 40, 0.8)" stroke-width="3"/>
+                    <line x1="65" y1="38" x2="88" y2="28" stroke="rgba(10, 17, 40, 0.8)" stroke-width="3"/>
+                    <line x1="59" y1="58" x2="78" y2="85" stroke="rgba(10, 17, 40, 0.8)" stroke-width="3"/>
+                    <line x1="41" y1="58" x2="22" y2="85" stroke="rgba(10, 17, 40, 0.8)" stroke-width="3"/>
+                    <line x1="35" y1="38" x2="12" y2="28" stroke="rgba(10, 17, 40, 0.8)" stroke-width="3"/>
+                    <path d="M50 2 L62 2 L65 15 L50 25 Z" fill="rgba(10, 17, 40, 0.8)"/>
+                    <path d="M12 28 L2 42 L10 55 L35 38 Z" fill="rgba(10, 17, 40, 0.8)"/>
+                    <path d="M88 28 L98 42 L90 55 L65 38 Z" fill="rgba(10, 17, 40, 0.8)"/>
+                    <path d="M22 85 L35 98 L50 98 L41 58 Z" fill="rgba(10, 17, 40, 0.8)"/>
+                    <path d="M78 85 L65 98 L50 98 L59 58 Z" fill="rgba(10, 17, 40, 0.8)"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container fade-in">
+        <!-- CABEÇALHO DO APP (Logo clássica restaurada) -->
+        <nav class="app-header">
+            <div class="menu-btn"><span></span><span></span><span></span></div>
+            <div class="logo-area">
+                <img src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg" alt="Real Madrid" class="top-rm-logo">
+                <span class="divider">|</span>
+                <span class="app-title">GLOBAL TRANSFER</span>
+            </div>
+            <div class="profile-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="7" r="4"></circle><path d="M5.5 21v-2a4 4 0 0 1 4-4h5a4 4 0 0 1 4 4v2"></path></svg>
+            </div>
+        </nav>
+
+        <main class="dashboard">
+            <!-- ÁREA DA CARTA DO JOGADOR (AGORA COM FLIP 3D GIGANTE) -->
+            <section class="image-showcase">
+                <div class="player-card" id="playerCard">
+                    <!-- Estrutura interna para o efeito 3D -->
+                    <div class="card-inner">
+                        
+                        <!-- FRENTE: Imagem do Jogador -->
+                        <div class="card-front">
+                            <!-- ========================================== -->
+                            <!-- COLOQUE SUA IMAGEM NO 'src' ABAIXO 👇      -->
+                            <!-- ========================================== -->
+                            <img src="kindpng_10599.png" alt="Jogador" class="showcase-img">
+                            
+                            <div class="card-overlay">
+                                <div class="card-badge">MERCADO GLOBAL</div>
+                                <h2 class="card-title" id="typingText">Aguardando Lances</h2>
+                                <div class="camera-flash"></div>
+                            </div>
+                        </div>
+
+                        <!-- VERSO: A Glória da 15ª Champions League -->
+                        <div class="card-back">
+                            <div class="champions-content">
+                                <img src="gettyimages-2169282183.jpg" alt="Champions League" class="ucl-big-logo">
+                                <h1 class="la-quince">15</h1>
+                                <p class="campeones-text">REYES DE EUROPA</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAINEL DE CONVERSÃO & PARTIDA -->
+            <section class="calculator-panel">
+                <div class="panel-header">
+                    <h3>NEGOCIAÇÃO INTERNACIONAL</h3>
+                    <p>Avalie os valores das moedas em tempo real.</p>
+                </div>
+
+                <div class="input-group">
+                    <label>MONTANTE (MULTA)</label>
+                    <div class="input-wrapper">
+                        <span class="currency-symbol">$</span>
+                        <input type="number" id="amount" placeholder="0" min="0">
+                    </div>
+                </div>
+
+                <div class="selection-group">
+                    <div class="field">
+                        <label>ORIGEM</label>
+                        <div class="select-wrapper">
+                            <select id="fromCurrency">
+                                <option value="EUR">EUR - Euro</option>
+                                <option value="USD">USD - Dólar</option>
+                                <option value="BRL">BRL - Real</option>
+                                <option value="GBP">GBP - Libra</option>
+                                <option value="JPY">JPY - Iene</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button id="swapBtn" title="Inverter">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="var(--rm-navy)" stroke-width="2" fill="none"><path d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
+                    </button>
+                    <div class="field">
+                        <label>DESTINO</label>
+                        <div class="select-wrapper">
+                            <select id="toCurrency">
+                                <option value="BRL">BRL - Real</option>
+                                <option value="EUR">EUR - Euro</option>
+                                <option value="USD">USD - Dólar</option>
+                                <option value="GBP">GBP - Libra</option>
+                                <option value="JPY">JPY - Iene</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="convertBtn" class="gold-btn">
+                    <span class="btn-text">PROCESSAR LANCE</span>
+                    <div class="shine-effect"></div>
+                </button>
+
+                <!-- PLACAR DE AVALIAÇÃO E DERBY FINANCEIRO -->
+                <div id="resultContainer" class="result-container hidden">
+                    <div class="motto-box">
+                        <span class="star">★</span> ¡HALA MADRID Y NADA MÁS! <span class="star">★</span>
+                    </div>
+
+                    <div class="scoreboard-bg">
+                        <h2 id="finalValue" class="scoreboard-text">0.00</h2>
+                        <p id="exchangeRateText" class="rate-text"></p>
+                    </div>
+
+                    <div class="match-arena">
+                        <h4 class="arena-title">CLASSIFICAÇÃO DO MERCADO (GOLS)</h4>
+                        <div class="match-cards">
+                            <div class="team-card team-home">
+                                <span class="team-name" id="teamA">EUR</span>
+                                <span class="team-score" id="scoreA">0</span>
+                            </div>
+                            <div class="match-vs">×</div>
+                            <div class="team-card team-away">
+                                <span class="team-score" id="scoreB">0</span>
+                                <span class="team-name" id="teamB">BRL</span>
+                            </div>
+                        </div>
+                        <div class="match-commentary" id="matchStatus">Analisando força das moedas...</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- TICKER DE NOTÍCIAS BARCELONA -->
+        <div class="news-ticker">
+            <div class="ticker-content">
+                <span class="ticker-item">🚨 <b>BREAKING NEWS:</b> Valores das moedas disparam nesta janela de transferência.</span>
+                <span class="ticker-item">⚠️ <b>AVISO OFICIAL:</b> FC Barcelona segue sendo lixo e declara falência pelo 5º ano consecutivo.</span>
+                <span class="ticker-item">👑 <b>FLORENTINO PÉREZ:</b> "O Real Madrid é o dono do mundo."</span>
+                <span class="ticker-item">💎 <b>SANTIAGO BERNABÉU:</b> O estádio mais tecnológico do planeta sedia as negociações.</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

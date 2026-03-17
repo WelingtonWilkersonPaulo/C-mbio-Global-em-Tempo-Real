@@ -1,0 +1,212 @@
+:root {
+    --rm-white: #FFFFFF;
+    --rm-bg-app: #f4f6f9;
+    --rm-navy: #0A1128;
+    --rm-blue-accent: #00529F;
+    --rm-gold: #cfb53b;
+    --rm-gold-gradient: linear-gradient(135deg, #f3e5ab, #cfb53b, #998322);
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--rm-navy);
+    color: var(--text-dark);
+    display: flex; justify-content: center; align-items: center;
+    min-height: 100vh;
+    overflow: hidden; 
+}
+
+/* ==========================================
+   1. FUNDO 3D (GLOBO REALISTA)
+   ========================================== */
+.massive-globe {
+    position: fixed; top: -20vh; right: -20vw; width: 120vh; height: 120vh; border-radius: 50%;
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg');
+    background-size: cover; background-position: center;
+    filter: invert(1) opacity(0.12) drop-shadow(0 0 20px rgba(255,255,255,0.8));
+    box-shadow: inset -50px -50px 150px #02050a, inset 50px 50px 100px rgba(255,255,255,0.05);
+    animation: spinGlobeReal 180s linear infinite; z-index: -2; pointer-events: none;
+}
+@keyframes spinGlobeReal { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
+
+/* ==========================================
+   2. FÍSICA DA BOLA DE FUTEBOL
+   ========================================== */
+.stadium-airspace { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+.ball-sys { position: absolute; top: 0; left: 0; animation: flyX 15s linear infinite; }
+.ball-y { width: 60px; height: 60px; animation: bounceY 2.5s cubic-bezier(0.3, 1, 0.7, 1) infinite alternate; }
+.soccer-ball { width: 100%; height: 100%; animation: spinBall 3s linear infinite; filter: drop-shadow(0 15px 15px rgba(0,0,0,0.6)); }
+.tail { background: var(--rm-gold-gradient); border-radius: 50%; box-shadow: 0 0 20px var(--rm-gold), 0 0 40px rgba(255,255,255,0.5); margin: auto; }
+@keyframes flyX { 0% { transform: translateX(-15vw); } 100% { transform: translateX(115vw); } }
+@keyframes bounceY { 0% { transform: translateY(90vh); } 100% { transform: translateY(10vh); } }
+@keyframes spinBall { 100% { transform: rotate(1080deg); } }
+
+/* ==========================================
+   3. APP CONTAINER & CABEÇALHO
+   ========================================== */
+.app-container {
+    width: 100%; max-width: 1100px; background: var(--rm-bg-app); border-radius: 24px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.8), 0 0 0 1px rgba(207, 181, 59, 0.3);
+    overflow: hidden; position: relative; margin: 20px; z-index: 10; padding-bottom: 40px; 
+}
+.fade-in { animation: fadeIn 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; opacity: 0; transform: translateY(30px); }
+@keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+
+.app-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 30px; background: var(--rm-navy); color: var(--rm-white); border-bottom: 2px solid var(--rm-gold); }
+.menu-btn { display: flex; flex-direction: column; gap: 5px; cursor: pointer; }
+.menu-btn span { width: 25px; height: 3px; background: var(--rm-white); border-radius: 3px; }
+
+.logo-area { display: flex; align-items: center; gap: 10px; font-family: 'Cinzel', serif; font-weight: 800; }
+.top-rm-logo { width: 35px; height: 48px; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5)); }
+.divider { color: rgba(255,255,255,0.2); margin-left: 5px; }
+.app-title { font-size: 1.1rem; color: var(--rm-white); letter-spacing: 2px;}
+.profile-icon { color: var(--rm-gold); cursor: pointer; }
+
+/* Grid Principal */
+.dashboard { display: grid; grid-template-columns: 1fr 1fr; min-height: 650px; }
+
+/* ==========================================
+   4. CARTA GIGANTE 3D (FLIP) - FRENTE E VERSO
+   ========================================== */
+.image-showcase { background: linear-gradient(to bottom right, #1a2340, var(--rm-navy)); padding: 30px; display: flex; justify-content: center; align-items: center; position: relative; perspective: 1500px; /* Ativa a câmera 3D para o flip */ }
+
+.player-card {
+    width: 100%; max-width: 360px; height: 500px;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* O "miolo" da carta que gira */
+.card-inner {
+    position: relative; width: 100%; height: 100%;
+    transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+/* Girar a carta inteira ao passar o mouse */
+.player-card:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    backface-visibility: hidden; /* Esconde as costas quando gira */
+    border-radius: 20px; overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    border: 3px solid rgba(207, 181, 59, 0.6);
+}
+
+/* ---- FRENTE (JOGADOR) ---- */
+.card-front { transform: rotateY(0deg); }
+.showcase-img { width: 100%; height: 100%; object-fit: cover; }
+.card-overlay { position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(transparent, rgba(10, 17, 40, 0.95) 80%); padding: 30px 20px 20px; text-align: center; }
+.card-badge { display: inline-block; background: var(--rm-gold-gradient); color: var(--rm-navy); font-size: 0.75rem; font-weight: 900; padding: 6px 14px; border-radius: 20px; letter-spacing: 2px; margin-bottom: 10px; }
+.card-title { color: var(--rm-white); font-family: 'Cinzel', serif; font-size: 1.5rem; font-weight: 800; text-shadow: 0 4px 10px rgba(0,0,0,0.8); }
+
+.camera-flash { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #fff; opacity: 0; pointer-events: none; z-index: 10; }
+.flash-anim { animation: flashEffect 0.8s ease-out; }
+@keyframes flashEffect { 0% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---- VERSO (CHAMPIONS LEAGUE 15) ---- */
+.card-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, var(--rm-navy), #050a14);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    border-color: var(--rm-gold);
+    box-shadow: 0 25px 50px rgba(207, 181, 59, 0.4);
+}
+.champions-content {
+    text-align: center;
+    transform: translateZ(60px); /* Faz os elementos saltarem para frente no 3D! */
+}
+.ucl-big-logo {
+    width: 140px; margin-bottom: 10px;
+    filter: drop-shadow(0 0 15px rgba(255,255,255,0.2)) brightness(1.2);
+}
+.la-quince {
+    font-family: 'Cinzel', serif; font-size: 7rem;
+    color: var(--rm-gold); line-height: 1; margin: 0;
+    text-shadow: 0 0 30px rgba(207, 181, 59, 0.8);
+}
+.campeones-text {
+    color: var(--rm-white); font-size: 1.1rem; letter-spacing: 5px;
+    margin-top: 10px; font-weight: 900;
+}
+
+/* ==========================================
+   5. LADO DIREITO (CALCULADORA E PAINEL)
+   ========================================== */
+.calculator-panel { padding: 40px; display: flex; flex-direction: column; justify-content: flex-start; overflow-y: auto; }
+.panel-header { margin-bottom: 25px; border-bottom: 2px solid #e2e8f0; padding-bottom: 15px; }
+.panel-header h3 { color: var(--rm-navy); font-weight: 900; font-size: 1.2rem; letter-spacing: 1.5px; margin-bottom: 5px; }
+.panel-header p { color: var(--text-muted); font-size: 0.9rem; font-weight: 600; }
+
+.input-group, .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+label { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 1.5px; font-weight: 800; text-transform: uppercase; }
+
+.input-wrapper, .select-wrapper { position: relative; display: flex; align-items: center; background: #ffffff; border: 2px solid #cbd5e1; border-radius: 12px; transition: all 0.3s; }
+.input-wrapper:focus-within, .select-wrapper:focus-within { border-color: var(--rm-blue-accent); box-shadow: 0 0 0 4px rgba(0, 82, 159, 0.1); }
+.currency-symbol { padding-left: 18px; color: var(--rm-navy); font-weight: 900; font-size: 1.3rem; }
+input, select { width: 100%; padding: 15px; background: transparent; border: none; color: var(--rm-navy); font-size: 1.3rem; font-family: 'Montserrat', sans-serif; font-weight: 800; outline: none; appearance: none; }
+input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+.select-wrapper::after { content: '▼'; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); color: var(--rm-gold); pointer-events: none; font-size: 0.9rem; }
+.selection-group { display: flex; align-items: flex-end; gap: 15px; }
+.field { flex: 1; }
+
+#swapBtn { background: var(--rm-bg-app); border: 2px solid #cbd5e1; width: 54px; height: 54px; border-radius: 12px; display: flex; justify-content: center; align-items: center; cursor: pointer; margin-bottom: 20px; transition: 0.3s; }
+#swapBtn:hover { background: var(--rm-navy); border-color: var(--rm-navy); transform: rotate(180deg); }
+#swapBtn:hover svg { stroke: var(--rm-white); }
+
+.gold-btn { position: relative; overflow: hidden; width: 100%; padding: 20px; margin-top: 5px; background: var(--rm-gold-gradient); border: none; border-radius: 12px; color: var(--rm-navy); font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.1rem; letter-spacing: 1.5px; cursor: pointer; transition: 0.3s; box-shadow: 0 10px 20px rgba(207, 181, 59, 0.4); }
+.btn-text { position: relative; z-index: 2; }
+.shine-effect { position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent); z-index: 1; transform: skewX(-20deg); }
+.gold-btn:hover .shine-effect { animation: shine 0.7s forwards; }
+@keyframes shine { 100% { left: 200%; } }
+.gold-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(207, 181, 59, 0.5); }
+
+/* ==========================================
+   6. AVALIAÇÃO, PLACAR E HALA MADRID
+   ========================================== */
+.result-container { margin-top: 30px; text-align: center; }
+.hidden { display: none; }
+
+.motto-box { color: var(--rm-gold); font-family: 'Cinzel', serif; font-weight: 900; font-size: 1.2rem; letter-spacing: 2px; margin-bottom: 15px; animation: pulseMotto 2s infinite alternate; }
+@keyframes pulseMotto { 0% { text-shadow: 0 0 5px rgba(207,181,59,0.5); } 100% { text-shadow: 0 0 20px rgba(207,181,59,1); } }
+.star { font-size: 1.2rem; margin: 0 5px; }
+
+.scoreboard-bg { background: var(--rm-white); padding: 15px 20px; border-radius: 12px; border: 2px dashed #cbd5e1; margin-bottom: 25px; }
+.scoreboard-text { font-family: 'Cinzel', serif; color: var(--rm-navy); font-size: 2.5rem; font-weight: 900; }
+.rate-text { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; margin-top: 5px; }
+
+/* Arena do Derby */
+.match-arena { background: rgba(10, 17, 40, 0.03); border: 2px solid rgba(10, 17, 40, 0.08); backdrop-filter: blur(10px); padding: 20px; border-radius: 16px; }
+.arena-title { font-size: 0.85rem; color: var(--rm-blue-accent); font-weight: 900; letter-spacing: 2px; margin-bottom: 15px; }
+
+.match-cards { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.team-card { display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--rm-white); padding: 15px; width: 42%; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); transition: 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.team-card.winner { border: 3px solid var(--rm-gold); background: var(--rm-navy); box-shadow: 0 15px 30px rgba(207, 181, 59, 0.3); transform: scale(1.1); z-index: 2;}
+.team-card.winner .team-name { color: var(--rm-white); }
+.team-card.winner .team-score { color: var(--rm-gold); }
+.team-card.loser { opacity: 0.7; transform: scale(0.95); }
+
+.team-name { font-size: 1.3rem; font-weight: 900; color: var(--text-muted); transition: 0.3s;}
+.team-score { font-family: 'Cinzel', serif; font-size: 2.8rem; font-weight: 900; color: var(--rm-navy); margin-top: 5px; transition: 0.3s;}
+.match-vs { font-size: 1.8rem; font-weight: 900; color: #cbd5e1; }
+.match-commentary { font-size: 0.9rem; font-weight: 800; background: var(--rm-gold-gradient); color: var(--rm-navy); padding: 10px; border-radius: 8px; }
+
+/* ==========================================
+   7. TICKER NOTÍCIAS BARCELONA LIXO
+   ========================================== */
+.news-ticker { position: absolute; bottom: 0; left: 0; width: 100%; background: var(--rm-navy); border-top: 2px solid var(--rm-gold); color: var(--rm-white); padding: 10px 0; overflow: hidden; white-space: nowrap; }
+.ticker-content { display: inline-block; padding-left: 100%; animation: scrollTicker 25s linear infinite; }
+.ticker-item { margin-right: 80px; font-weight: 600; font-size: 0.9rem; letter-spacing: 1px; }
+.ticker-item b { color: var(--rm-gold); font-weight: 900; }
+@keyframes scrollTicker { 0% { transform: translate(0, 0); } 100% { transform: translate(-100%, 0); } }
+
+/* Responsivo */
+@media (max-width: 850px) { .dashboard { grid-template-columns: 1fr; } .image-showcase { padding: 20px; border-bottom: 4px solid var(--rm-gold); } .player-card { height: 350px; max-width: 100%; } .calculator-panel { padding: 30px 20px; } }
